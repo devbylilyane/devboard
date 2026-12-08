@@ -30,3 +30,19 @@ J’ai obtenu 1 quand le lint a détecté la variable inutilisée, puis 0 a^rès
 
 Q10. Les tests de l'API (api/tests/) et ceux du front (front/tests/unit/) ne testent pas la même chose. Pour chacun, dites ce qui est testé et s'il s'agit de tests unitaires ou d'intégration.
 Le front fait des tests unitaires sur le composant TaskItem (donc affichage du titre, case à cocher, bouton supprimer). L’API fait des tests d’intégration qui envoient des requêtes à ses routes et vérifient les réponses.
+
+Q11. Citez deux avantages de la pull request par rapport à un push direct sur main, même pour un développeur seul.
+Une pull request permet de relire les changements avant de les intégrer à main. Elle garde aussi une trace de ce qui a changé et de la raison du changement.
+
+Q12. Pourquoi le workflow commence-t-il par actions/checkout ?
+Ac récupère le code du dépôt sur la machine qui éxecute le workflow. Les étapes suivantes peuvent alors installer les dépendances, vérifier le code et lancer les tests.
+
+Q13. Quand le lint a échoué, l'étape « Tests » s'est-elle exécutée ? Pourquoi ?
+L’étape « Testsé a étét ignorée. Le lint a renvoyé un code de sortie ‘1’ à cause de la variable inutilisée. Dans ce workflow, les tests se lancent seulement si les étapes précédentes réussissent.
+L’étape « tests » a été ignorée parce que le lint a échoué avec un code de sortie 1. dans ce workflow, les tests se lancent seulement si les étapes précédentes réussissent.
+
+Q14. Décrivez, en 4 étapes, votre démarche face à un pipeline rouge.
+1. J’ouvre l’éxecution dans GitHub Actions et je récupère l’étape en échec.
+2. Je lis le message d’erreur pour trouver le fichier, la ligne et la cause. Par exemple, le test de création attendait ‘200’ alors que l’API renvoyait ‘201’.
+3. Je corrige le problème et je pousse la correction sur la même branche.
+4. Je vérifie que la nouvelle exécution passe au vert sur la pull request.
