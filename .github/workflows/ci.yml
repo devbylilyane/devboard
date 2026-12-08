@@ -33,7 +33,7 @@ jobs:
  
       - name: Tests
         run: npm test
-front:
+  front:
     name: Front - lint, tests et build
     runs-on: ubuntu-latest
     defaults:
